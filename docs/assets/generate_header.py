@@ -6,22 +6,22 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN FRC Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the prolate separatrix inside its confinement coil,
-the average-beta relation the configuration model validates, and the
-prolate-versus-oblate geometry flag. The right-hand text panel states
-only facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the average-beta relation the configuration model
+validates and the prolate-versus-oblate geometry flag. The right-hand
+text panel states only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the prolate FRC inside its theta-pinch coil
-  with X-points and open outer field lines (used by ``README.md``).
 - ``repo_header_beta_relation.png`` — the average-beta versus
   separatrix-ratio curve with the hard wall and the proximity flag.
 - ``repo_header_prolate_invariant.png`` — prolate accepted, oblate
   flagged.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -188,114 +188,6 @@ def racetrack(
     x = centre_x + half_length * np.sign(np.cos(theta)) * np.abs(np.cos(theta)) ** 0.62
     z = centre_z + radius * np.sign(np.sin(theta)) * np.abs(np.sin(theta)) ** 0.85
     return x, z
-
-
-def generate_device_section() -> None:
-    """Generate ``repo_header.png``: the prolate FRC inside its coil."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2.6, 2.6)
-
-    grid_x = np.linspace(1.2, 8.8, 260)
-    grid_z = np.linspace(-1.35, 1.35, 120)
-    mesh_x, mesh_z = np.meshgrid(grid_x, grid_z)
-    rho = np.sqrt(((mesh_x - 5.0) / 3.4) ** 2 + (mesh_z / 1.05) ** 2)
-    ax.contourf(
-        mesh_x,
-        mesh_z,
-        np.exp(-rho * 2.4),
-        levels=30,
-        cmap=_glow_cmap(),
-        alpha=0.85,
-    )
-
-    for rail_z in (+2.0, -2.0):
-        ax.plot([0.7, 9.3], [rail_z, rail_z], color=STEEL, lw=3.0, alpha=0.8)
-    for coil_x in np.linspace(0.95, 9.05, 14):
-        for rail_z in (+2.0, -2.0):
-            ax.plot([coil_x], [rail_z], "s", color=MAGENTA, ms=5, alpha=0.75)
-    ax.text(
-        5.0,
-        2.22,
-        "confinement coil · r_c",
-        color="#667799",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    surfaces = [
-        (1.0, 2.2, 0.95),
-        (0.74, 0.8, 0.42),
-        (0.5, 0.8, 0.42),
-        (0.27, 0.8, 0.42),
-    ]
-    for fraction, lw, alpha in surfaces:
-        x, z = racetrack(5.0, 0.0, 3.55 * fraction, 1.18 * fraction)
-        ax.plot(x, z, color=CYAN, lw=lw, alpha=alpha)
-    ax.plot(
-        [5.0 - 2.35, 5.0 + 2.35],
-        [0, 0],
-        ".",
-        color=MAGENTA,
-        ms=5,
-        alpha=0.9,
-    )
-
-    for line_z in (1.55, 1.78, -1.55, -1.78):
-        xs = np.linspace(0.7, 9.3, 300)
-        bulge = np.exp(-(((xs - 5.0) / 2.9) ** 2))
-        ax.plot(
-            xs,
-            line_z - np.sign(line_z) * 0.28 * bulge,
-            color=PROBE,
-            lw=0.8,
-            alpha=0.5,
-        )
-
-    for end_x in (5.0 - 3.55, 5.0 + 3.55):
-        ax.plot(end_x, 0, "x", color=RED, ms=8, mew=1.8, alpha=0.95)
-    ax.text(
-        5.0 + 3.42,
-        -0.38,
-        "X-point",
-        color=RED,
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="right",
-        alpha=0.9,
-    )
-
-    ax.annotate(
-        "",
-        xy=(5.0, 1.18),
-        xytext=(5.0, 0.0),
-        arrowprops={"arrowstyle": "->", "color": "white", "lw": 1.0, "alpha": 0.6},
-    )
-    ax.text(
-        5.12,
-        0.55,
-        "r_s",
-        color="white",
-        fontsize=8,
-        fontfamily="monospace",
-        alpha=0.75,
-    )
-
-    ax.text(
-        5.0,
-        -2.35,
-        "purely poloidal field · closed core, open exhaust ends",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Prolate Compact Toroid, No Toroidal Field")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_beta_relation() -> None:
@@ -484,6 +376,5 @@ def generate_prolate_invariant() -> None:
 
 
 if __name__ == "__main__":
-    generate_device_section()
     generate_beta_relation()
     generate_prolate_invariant()
