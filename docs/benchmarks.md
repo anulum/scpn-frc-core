@@ -16,7 +16,7 @@ The level-0 physics of this package is a set of closed forms evaluated in
 IEEE-754 binary64 on the Python floor:
 
 | Kernel | Inputs (SI) | Output | Operations |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `magnetic_pressure_pa` | field `B` (T), finite, positive | `B^2 / 2 mu0` (Pa) | `* /` |
 | `alfven_speed_m_s` | field (T), particle density (m^-3), ion mass (kg), each finite and positive | `B / sqrt(mu0 n m_i)` (m/s) | `* /`, `sqrt` |
 | `ion_plasma_frequency_rad_s` | particle density, ion mass | `sqrt(n e^2 / (eps0 m_i))` (rad/s) | `* /`, `sqrt` |
@@ -55,14 +55,14 @@ measurement). Parameters: 20000 closed-form points and
 ### `closed_forms` (magnetic pressure, Alfvén speed, ion skin depth per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 1.033 | 1.311 | 1.344 | 1.074 | 968475 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 61.392 | 77.742 | 78.171 | 60.990 | 16289 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

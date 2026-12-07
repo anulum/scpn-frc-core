@@ -17,7 +17,7 @@ from the code rather than from a template. Design record:
 ## The two tiers
 
 | Tier | Record | Schema | Built from |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | G1, tessellated | `DeviceModel3D` | `scpn.frc-3d-model.v1` 1.0.0 | the library's `geometry` group |
 | G2, B-rep | `DeviceModelCAD` | `scpn.frc-cad-model.v1` 1.0.0 | the library's `cad` group |
 
@@ -29,7 +29,7 @@ without a B-rep back-end.
 ## Units and frame
 
 | Quantity | Value |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the axis of the confinement coil |
@@ -38,7 +38,7 @@ without a B-rep back-end.
 ## The bodies, in this order
 
 | Name | Role | Material token |
-|---|---|---|
+| --- | --- | --- |
 | `plasma_separatrix` | `plasma` | `plasma` |
 | `confinement_tube` | `vacuum_boundary` | `tube_wall` |
 | `confinement_coil` | `coil` | `coil_conductor` |
