@@ -29,7 +29,7 @@ SCPN-FRC-CORE — README illustration metadata
           <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
-      <dc:identifier>urn:sha256:7a7c67ab54f47e65fb30af039184fee5c5cc2913dc2ad074eb8f983e85726d3b</dc:identifier>
+      <dc:identifier>urn:sha256:b10cb067ac233013a728868ab48fd8a3a2b8d3feaa9f35b552c766efa68bc508</dc:identifier>
       <dc:source>Original illustration urn:sha256:86d0a606d99d4693f791f5adaee2ce3b0abdebc75e9f809d947209dab10614ad. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
