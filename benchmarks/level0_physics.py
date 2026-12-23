@@ -41,18 +41,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_frc_core.configuration import (  # noqa: E402
+from scpn_frc_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_frc_core.parameters import (  # noqa: E402
+from scpn_frc_core.parameters import (
     OperationalLimits,
     SeparatrixGeometry,
 )
-from scpn_frc_core.physics import (  # noqa: E402
+from scpn_frc_core.physics import (
     DEUTERON_MASS_KG,
     ModelInputs,
     alfven_speed_m_s,
@@ -60,6 +57,8 @@ from scpn_frc_core.physics import (  # noqa: E402
     level0_physics,
     magnetic_pressure_pa,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-frc-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -232,7 +231,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,

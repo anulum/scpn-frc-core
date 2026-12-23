@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 from typing import Any
@@ -142,10 +143,13 @@ def test_the_digest_identifies_the_exact_bytes() -> None:
     assert geometry.digest_sha256() != anchor_geometry().digest_sha256()
 
 
-def test_the_geometry_is_frozen() -> None:
-    """A validated envelope cannot be edited after construction."""
-    with pytest.raises((AttributeError, TypeError)):
-        reference_geometry().coil_length_m = 1.0  # type: ignore[misc]
+def test_geometry_is_frozen() -> None:
+    """No field of the geometry can be assigned."""
+    geometry = reference_geometry()
+    assert isinstance(geometry, DeviceGeometry)
+    for field in dataclasses.fields(geometry):
+        with pytest.raises(dataclasses.FrozenInstanceError):
+            setattr(geometry, field.name, 1.0)
 
 
 def test_the_dataclass_is_reachable_directly() -> None:

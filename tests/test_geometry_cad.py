@@ -44,6 +44,8 @@ from scpn_frc_core.geometry.cad import (
 )
 from scpn_frc_core.geometry.model import BODY_NAMES, separatrix_profile
 
+pytestmark = pytest.mark.cad
+
 #: Digest of the reference CAD model record in the pinned back-end
 #: environment (cadquery 2.8.0, OCP 7.9.3.1); a back-end bump re-pins it
 #: as a governed data change.

@@ -10,8 +10,12 @@
 
 from __future__ import annotations
 
+import contextlib
+import os
 import shutil
 import subprocess
+import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -134,19 +138,19 @@ def _git(repository: Path, *args: str) -> str:
 
 
 @pytest.fixture
-def repository(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Return a real Git repository with one compliant commit on its branch.
+def repository(tmp_path: Path) -> Iterator[Path]:
+    """Provide a real Git repository with one compliant commit on its branch.
+
+    The repository is the working directory of the process while the test runs,
+    because the guard audits whatever repository it is invoked from.
 
     Parameters
     ----------
     tmp_path
         Pytest-supplied empty directory.
-    monkeypatch
-        Used to make the repository the process working directory, because the
-        guard audits whatever repository it is invoked from.
 
-    Returns
-    -------
+    Yields
+    ------
     pathlib.Path
         The initialised repository root.
     """
@@ -156,8 +160,8 @@ def repository(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (tmp_path / "first.txt").write_text("first\n", encoding="utf-8")
     _git(tmp_path, "add", "first.txt")
     _git(tmp_path, "commit", "--quiet", "--no-verify", "-m", VALID_MESSAGE)
-    monkeypatch.chdir(tmp_path)
-    return tmp_path
+    with contextlib.chdir(tmp_path):
+        yield tmp_path
 
 
 def _commit(repository: Path, name: str, message: str) -> None:
@@ -215,12 +219,19 @@ def test_range_findings_reports_an_unresolvable_range() -> None:
         range_findings("nonexistent-ref..HEAD")
 
 
-@pytest.mark.usefixtures("repository")
-def test_range_findings_requires_git(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Without a git executable the audit refuses instead of reporting a pass."""
-    monkeypatch.setattr(shutil, "which", lambda _name: None)
-    with pytest.raises(GitAuditError, match="git executable not found"):
-        range_findings("HEAD~1..HEAD")
+def test_range_findings_requires_git(repository: Path) -> None:
+    """In a process that finds no git the audit refuses instead of passing."""
+    tool = Path(__file__).resolve().parents[1] / "tools" / "check_commit_trailers.py"
+    completed = subprocess.run(
+        [sys.executable, str(tool), "--audit-range", "HEAD"],
+        cwd=repository,
+        env={**os.environ, "PATH": str(repository / "no-bin")},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 2
+    assert "git executable not found" in completed.stderr
 
 
 def test_main_audit_range_passes(
